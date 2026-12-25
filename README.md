@@ -1,5 +1,8 @@
-# game
-Subway surf type game
+# Galli Dash
+
+[Play Galli Dash in your browser](https://hasnain155.github.io/game/)
+
+Use the arrow keys or swipe to move, jump and slide. Press Shift for Turbo and P to pause.
 
 ## Help build Galli Dash
 
@@ -12,7 +15,9 @@ Galli Dash is a JavaScript browser game where you dodge traffic, collect coins a
 - **CSS** — [Respect reduced motion when Turbo is ready](https://github.com/hasnain155/game/issues/9).
 - **JavaScript** — [Clear an interrupted swipe](https://github.com/hasnain155/game/issues/17) so the next touch starts cleanly.
 
-**Setup note** — The Three.js files under `lib/` are missing, so a fresh clone may stall on the loading screen. [Issue #1](https://github.com/hasnain155/game/issues/1) tracks the setup documentation. You can work on the tasks above using source inspection, isolated tests or browser developer tools.
+### Run locally
+
+Clone the repository and open `index.html` in a WebGL-enabled browser. Three.js r136 and its nine add-ons are included in `lib/`. No package installation or build step is required. See the [Three.js license](lib/THREE-LICENSE.txt).
 
 ### How to contribute
 
