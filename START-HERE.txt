@@ -1,0 +1,23 @@
+GALLI DASH — START HERE
+=======================
+1. Double-click index.html to play the game on your computer.
+   (If it shows a black screen, see "Test on your computer" in the guide.)
+2. The only file you change by hand is config.js (ads, speed, Firebase).
+3. admin.html is your control panel (live players, stats, live settings).
+   It works after you connect Firebase (guide, Part 3).
+4. Upload the WHOLE folder to your host (guide, Part 1).
+   Do not upload START-HERE.txt if you don't want to — it does nothing.
+5. Fill in the REPLACE_... parts in privacy.html, robots.txt, sitemap.xml
+   and ads.txt once you know your web address and AdSense number.
+
+Files:
+  index.html, main.js, core.js, models.js, world.js, worlds.js  the game
+  lib/                     3D engine (three.js, MIT licence)
+  config.js                YOUR settings
+  live.js                  live player counter + stats (Firebase)
+  ads.js                   ads (AdSense / CrazyGames / Poki)
+  admin.html               your admin panel
+  database.rules.json      security rules to paste into Firebase
+  privacy.html             privacy policy (needed for ads)
+  robots.txt, sitemap.xml  help Google find the game
+  ads.txt                  needed by AdSense once approved

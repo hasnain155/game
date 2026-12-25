@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Galli Dash — Free 3D Street Runner Game | Play Online in Your Browser</title>
+<meta name="description" content="Galli Dash is a free 3D endless runner you play in your browser. Run through Lahore bazaars, New York avenues and a 1944 old town. Dodge rickshaws, yellow cabs, trains and tanks, collect coins, unlock runners and use Turbo. No download.">
+<meta property="og:title" content="Galli Dash — Free 3D Street Runner">
+<meta property="og:description" content="Run through Pakistan, New York and 1944. Dodge traffic and trains, collect coins. Free in your browser.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a4a2b">
+<meta name="claude:search" content="Galli Dash is a 3D endless runner game played in the browser with arrow keys, swipes or a game controller. You dodge rickshaws, yellow cabs, buses, supercars, trains and tanks, jump, double jump, slide and fire Turbo while collecting coins. It has three worlds: Pakistani streets, New York avenues and a 1944 World War II old town, with night street lights, missions, unlockable runners and a shop. An original street-runner in the endless runner genre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Noto+Nastaliq+Urdu:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#0a4a2b;--green2:#0f6b3c;--yel:#ffcf1f;--pink:#ff2e7e;--ink:#1b130c;--paper:#fff8e7;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#0a4a2b;color:var(--paper);font:16px/1.4 "Baloo 2","Trebuchet MS",sans-serif;-webkit-user-select:none;user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
+#stage{position:fixed;inset:0}
+#stage canvas{display:block;width:100%;height:100%}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.32) 100%)}
+.item.char.on{outline:3px solid var(--yel)}
+.item .sw{border:2px solid rgba(255,255,255,.6)}
+.row1{margin:0}
+#btnMulti.on{border-color:var(--yel);color:var(--yel)}
+#menu #btnMulti{font-size:14px}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:8px 18px;font-weight:800;color:var(--ink);background:var(--yel);box-shadow:0 4px 0 #b88a00}
+button:active{transform:translateY(2px);box-shadow:0 2px 0 #b88a00}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+button.ghost{background:rgba(255,255,255,.14);color:var(--paper);box-shadow:none;border:2px solid rgba(255,255,255,.35)}
+.ur{font-family:"Noto Nastaliq Urdu",serif;direction:rtl;line-height:2}
+/* truck-art border */
+.art{position:relative;background:var(--green);border-radius:22px;padding:22px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.art::before{content:"";position:absolute;inset:6px;border-radius:17px;pointer-events:none;border:3px solid var(--yel);
+  -webkit-mask:none}
+.art::after{content:"";position:absolute;left:14px;right:14px;top:-10px;height:20px;pointer-events:none;
+  background:radial-gradient(circle at 10px 10px,var(--pink) 6px,transparent 7px) 0 0/40px 20px,radial-gradient(circle at 30px 10px,var(--yel) 6px,transparent 7px) 0 0/40px 20px}
+
+/* loading */
+#loading{position:fixed;inset:0;display:grid;place-items:center;background:var(--green);z-index:50;transition:opacity .5s}
+#loading.gone{opacity:0;pointer-events:none}
+#loading h1{margin:0;font-size:52px;line-height:1.05;color:var(--yel);text-align:center}
+#loading .track{width:min(320px,70vw);height:12px;border-radius:8px;background:rgba(255,255,255,.15);margin:18px auto 0;overflow:hidden}
+#loadBar{height:100%;width:5%;background:var(--yel);transition:width .3s}
+
+/* menu */
+.menu{position:fixed;z-index:10;left:max(24px,4vw);top:50%;transform:translateY(-50%);width:min(400px,calc(100vw - 32px));display:none}
+.menu.show{display:block}
+.menu.show.dim{display:none}
+#pChars{left:max(24px,4vw);transform:translateY(-50%);width:min(440px,calc(100vw - 32px))}
+@media (max-width:700px),(max-height:520px){#pChars{left:50%;top:auto;bottom:10px;transform:translateX(-50%);max-height:52vh}}
+.menu h1{margin:4px 0 0;font-size:56px;line-height:1;color:var(--yel);letter-spacing:-.5px;text-shadow:3px 3px 0 var(--pink)}
+.menu .ur.big{font-size:30px;margin:0;color:#fff;line-height:1.8}
+.menu p.tag{margin:0 0 14px;font-size:17px;opacity:.92}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.stats div{background:rgba(0,0,0,.22);border-radius:12px;padding:6px 10px}
+.stats small{display:block;font-size:13px;opacity:.8}
+.stats b{font-size:22px;color:var(--yel)}
+#btnPlay{width:100%;font-size:26px;min-height:62px;background:var(--pink);color:#fff;box-shadow:0 5px 0 #a3104a}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+#menu .row{grid-template-columns:repeat(3,minmax(0,1fr))}
+#menu .row button{padding:8px 6px}
+.keys{margin:12px 0 0;font-size:14px;opacity:.8}
+@media (max-width:700px),(max-height:520px){
+  .menu{left:50%;top:auto;bottom:14px;transform:translateX(-50%)}
+  .menu h1{font-size:40px}.menu .ur.big{font-size:22px}.menu p.tag,.menu .keys{display:none}
+  .art{padding:16px}
+}
+@media (max-height:520px){.menu .ur.big,.menu p.tag,.keys{display:none}.stats{margin-bottom:8px}}
+
+/* panels */
+.panel{position:fixed;z-index:20;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 40px);overflow:auto;display:none}
+.panel.show{display:block}
+.panel h2{margin:0 0 10px;font-size:32px;line-height:1.05;color:var(--yel)}
+.panel h3{margin:16px 0 6px;font-size:19px}
+.panel .close{position:sticky;top:0;float:right;margin:-6px -6px 0 0}
+.missionList{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.missionList li{background:rgba(0,0,0,.22);border-radius:12px;padding:8px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}
+.missionList .bar{grid-column:1/2;height:8px;border-radius:6px;background:rgba(255,255,255,.15);overflow:hidden}
+.missionList .bar i{display:block;height:100%;background:var(--yel)}
+.missionList small{grid-row:1/3;grid-column:2;font-size:14px;opacity:.85}
+.item{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;background:rgba(0,0,0,.22);border-radius:12px;padding:8px 10px;margin-bottom:8px}
+.item img,.item .sw{width:48px;height:48px;border-radius:50%;display:block}
+.item b{display:block}.item small{display:block;font-size:13px;opacity:.8}
+.pips{display:flex;gap:4px;margin-top:3px}.pips i{width:16px;height:6px;border-radius:3px;background:rgba(255,255,255,.2)}.pips i.on{background:var(--yel)}
+.how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.how div{background:rgba(0,0,0,.22);border-radius:12px;padding:10px}
+.how b{color:var(--yel);display:block}
+.set{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+
+/* HUD */
+#hud{position:fixed;inset:0;z-index:5;pointer-events:none;display:none}
+#hud.show{display:block}
+.hl,.hr{position:absolute;top:max(12px,env(safe-area-inset-top));display:flex;flex-direction:column;gap:6px}
+.hl{left:12px}.hr{right:12px;align-items:flex-end}
+.chip{background:rgba(10,74,43,.82);border:2px solid var(--yel);border-radius:14px;padding:2px 12px;font-weight:800;font-size:22px;line-height:1.3;display:flex;gap:8px;align-items:center}
+.chip small{font-size:13px;opacity:.8;font-weight:700}
+#hMult{background:var(--pink);color:#fff;border-radius:8px;padding:0 6px;font-size:16px}
+.coin{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3a0,#ffc928 45%,#c48a00);display:inline-block}
+#btnPause{pointer-events:auto;min-height:44px;width:48px;padding:0;font-size:18px;letter-spacing:-2px}
+#powers{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.pw{display:flex;align-items:center;gap:6px}
+.pw img{width:34px;height:34px}
+.pw span{width:90px;height:8px;border-radius:5px;background:rgba(0,0,0,.4);overflow:hidden}
+.pw i{display:block;height:100%;background:var(--yel)}
+.toast{position:fixed;z-index:6;left:50%;top:18%;transform:translate(-50%,-10px);text-align:center;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;width:min(560px,92vw)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast b{display:block;font-size:34px;line-height:1.05;color:var(--yel);text-shadow:0 3px 0 rgba(0,0,0,.45),0 0 18px rgba(0,0,0,.4)}
+.toast span{display:block;font-family:"Noto Nastaliq Urdu","Baloo 2",serif;font-size:22px;line-height:2;text-shadow:0 2px 6px rgba(0,0,0,.7)}
+.toast.small b{font-size:24px}.toast.small span{font-size:17px}
+@media (max-width:600px){.toast b{font-size:24px}.toast span{font-size:17px}.toast.small b{font-size:19px}.arrow{width:66px;height:66px;font-size:36px}}
+.toast.mission span{font-family:"Baloo 2",sans-serif;font-size:17px;line-height:1.4}
+.arrow{position:fixed;z-index:6;top:40%;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:rgba(255,207,31,.92);color:var(--ink);font-size:46px;font-weight:800;opacity:0;transform:scale(.7);transition:opacity .2s,transform .2s;pointer-events:none;box-shadow:0 0 0 6px rgba(255,255,255,.35)}
+.arrow.show{opacity:1;transform:scale(1);animation:pulse .7s infinite alternate}
+.arrow.chosen{background:var(--pink);color:#fff;animation:none;transform:scale(1.15)}
+#arrL{left:6%}#arrR{right:6%}
+@keyframes pulse{to{transform:scale(1.1)}}
+#mustTurn{position:fixed;z-index:6;left:50%;top:30%;transform:translateX(-50%);background:#ffd400;color:#b3001b;font-weight:800;font-size:22px;padding:4px 16px;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none}
+#mustTurn.show{opacity:1}
+#chase{position:fixed;z-index:6;left:50%;bottom:6%;transform:translateX(-50%);background:rgba(179,0,27,.85);padding:4px 16px;border-radius:12px;font-weight:800;opacity:0;transition:opacity .2s;pointer-events:none}
+#chase.show{opacity:1}
+#tip{position:fixed;z-index:6;left:50%;bottom:10%;transform:translateX(-50%);width:min(520px,92vw);text-align:center;background:rgba(10,74,43,.9);border:2px solid var(--yel);border-radius:16px;padding:10px 14px;opacity:0;transition:opacity .4s;pointer-events:none}
+#tip.show{opacity:1}
+/* pause / game over */
+.over h2{font-size:38px}
+.big{font-size:54px;font-weight:800;color:#fff;line-height:1}
+.ovgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.ovgrid div{background:rgba(0,0,0,.22);border-radius:12px;padding:6px 10px}
+.ovgrid small{display:block;font-size:13px;opacity:.8}.ovgrid b{font-size:20px;color:var(--yel)}
+#ovNew{display:inline-block;background:var(--pink);color:#fff;border-radius:10px;padding:0 10px;font-weight:800;margin-left:8px;vertical-align:middle;font-size:16px}
+#ovNew[hidden]{display:none}
+#btnRevive{width:100%;background:#fff;box-shadow:0 4px 0 #bbb;margin-bottom:8px}
+.worlds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 10px}
+.wbtn{background:rgba(0,0,0,.25);color:var(--paper);box-shadow:none;border:2px solid rgba(255,255,255,.25);padding:6px 6px;min-height:52px;text-align:left;border-radius:12px;line-height:1.15}
+.wbtn b{display:block;font-size:16px}.wbtn small{display:block;font-size:11px;opacity:.75;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wbtn.on{border-color:var(--yel);background:rgba(255,207,31,.18)}.wbtn.on b{color:var(--yel)}
+.announce{background:var(--pink);color:#fff;border-radius:12px;padding:6px 12px;margin:0 0 10px;font-weight:800;text-align:center}
+.announce[hidden]{display:none}
+#btnTurbo{position:fixed;z-index:7;right:max(14px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));width:78px;height:78px;border-radius:50%;padding:0;pointer-events:auto;background:rgba(10,30,40,.7);border:3px solid #7fe8ff;box-shadow:0 0 0 4px rgba(0,0,0,.25);overflow:hidden;color:#fff;font-size:30px;display:none;place-items:center}
+#hud.show ~ #btnTurbo{display:grid}
+#btnTurbo span{position:relative;z-index:1;text-shadow:0 2px 4px rgba(0,0,0,.6)}
+#btnTurbo small{position:absolute;bottom:9px;left:0;right:0;font-size:10px;z-index:1;letter-spacing:.5px}
+#turboFill{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(0deg,#00b8ff,#7fe8ff)}
+#btnTurbo.ready{animation:pulse .6s infinite alternate;border-color:#fff;box-shadow:0 0 18px 4px #7fe8ff}
+#btnTurbo.active #turboFill{background:linear-gradient(0deg,#ff2e7e,#ffcf1f)}
+.adbtn{width:100%;margin-bottom:8px;background:#1e88e5;color:#fff;box-shadow:0 4px 0 #0d47a1}
+.adbtn[hidden]{display:none}
+#btnAgain{width:100%;font-size:22px;background:var(--pink);color:#fff;box-shadow:0 5px 0 #a3104a}
+@media (prefers-reduced-motion:reduce){.arrow.show{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+
+<div id="loading"><div><h1>Galli Dash</h1><div class="ur" style="text-align:center;font-size:26px">گلی ڈیش</div><div class="track"><div id="loadBar"></div></div><p style="text-align:center;opacity:.8">Painting the streets…</p></div></div>
+
+<div id="menu" class="menu art">
+  <h1>Galli Dash</h1>
+  <p class="ur big">گلی ڈیش</p>
+  <p class="tag">Run through Lahore bazaars, New York avenues and a 1944 old town. Dodge rickshaws, cabs, trains and tanks, turn into side streets, and stay ahead of the runaway bakra.</p>
+  <div id="announce" class="announce" hidden></div>
+  <div id="worldPick" class="worlds"></div>
+  <div class="stats">
+    <div><small>Best score</small><b id="mBest">0</b></div>
+    <div><small>Coins</small><b id="mCoins">0</b></div>
+    <div><small>Multiplier</small><b id="mMult">x1</b></div>
+  </div>
+  <button id="btnPlay">Play</button>
+  <div class="row">
+    <button id="btnMissions" class="ghost">Missions</button>
+    <button id="btnChars" class="ghost">Characters</button>
+    <button id="btnShop" class="ghost">Shop</button>
+    <button id="btnHow" class="ghost">How to play</button>
+    <button id="btnSettings" class="ghost">Settings</button>
+    <button id="btnMulti" class="ghost">Multiphysics</button>
+  </div>
+  <p class="keys">Arrow keys or swipe. Space jumps (twice for a double jump), down slides, Shift fires Turbo, P pauses. Game controllers work too.</p>
+</div>
+
+<section id="pMissions" class="panel art">
+  <button class="close ghost" data-close>Close</button>
+  <h2>Missions</h2>
+  <p>Finish a mission to raise your score multiplier (now <b class="multNow">x1</b>) and win 100 coins.</p>
+  <ul class="missionList"></ul>
+</section>
+
+<section id="pShop" class="panel art">
+  <button class="close ghost" data-close>Close</button>
+  <h2>Shop</h2>
+  <p><span class="coin"></span> <b id="shopCoins">0</b> coins to spend</p>
+  <button id="shopAd" class="adbtn" hidden>Watch an ad</button>
+  <h3>Make power-ups last longer</h3>
+  <div id="shopUps"></div>
+</section>
+
+<section id="pChars" class="panel art">
+  <button class="close ghost" data-close>Close</button>
+  <h2>Characters</h2>
+  <p>Pick who runs. You have <span class="coin"></span> <b id="charCoins">0</b> coins.</p>
+  <div id="charList"></div>
+</section>
+
+<section id="pHow" class="panel art">
+  <button class="close ghost" data-close>Close</button>
+  <h2>How to play</h2>
+  <div class="how">
+    <div><b>Change lanes</b>Left and right arrows, A and D, or swipe sideways.</div>
+    <div><b>Jump</b>Up arrow, W, Space, or swipe up. Clears barriers, fruit carts and charpais.</div>
+    <div><b>Slide</b>Down arrow, S, or swipe down. Gets you under banners.</div>
+    <div><b>Turn into a street</b>When the green signs and big arrows appear, press left or right to turn. At a T junction with a yellow wall, you must turn.</div>
+    <div><b>Traffic</b>Rickshaws, trucks, pickups and buffaloes block a lane. Some drive towards you, so watch for horns.</div>
+    <div><b>Double jump</b>Press jump again while in the air for an extra hop over tall things.</div>
+    <div><b>Turbo</b>Coins fill the blue Turbo meter. When it glows, press Shift, E or the lightning button: super speed, double score, and you smash through small things.</div>
+    <div><b>Trains</b>In New York and 1944, some streets have rail tracks. Trains park on them or come right at you: change lanes early.</div>
+    <div><b>Worlds</b>Pick Pakistan, New York or 1944 on the main menu. Some junctions lead into another world.</div>
+    <div><b>Game controller</b>A or D-pad up jumps, B or down slides, D-pad or stick sideways changes lane, RB fires Turbo, Start pauses.</div>
+    <div><b>The bakra</b>Bumping into the side of something slows you down and the goat catches up. Bump twice quickly and it catches you.</div>
+  </div>
+  <h3>Power-ups</h3>
+  <div class="how" id="howPowers">
+    <div><b>Magnet</b>Pulls nearby coins to you.</div>
+    <div><b>Patang</b>A kite lifts you over the traffic. Grab the coins in the sky.</div>
+    <div><b>Helmet</b>Saves you from one crash.</div>
+    <div><b>2x Coins</b>Every coin counts double.</div>
+    <div><b>Super Chappal</b>Much higher jumps.</div>
+  </div>
+</section>
+
+<section id="pSettings" class="panel art">
+  <button class="close ghost" data-close>Close</button>
+  <h2>Settings</h2>
+  <div class="set"><span>Sound effects</span><button id="sSound" class="ghost">On</button></div>
+  <div class="set"><span>Music</span><button id="sMusic" class="ghost">On</button></div>
+  <div class="set"><span>Graphics<small id="qNote" hidden style="display:block;opacity:.8">Restarting with the new setting…</small></span><button id="sQuality" class="ghost">High</button></div>
+  <p style="opacity:.8;font-size:14px;margin:6px 0 0">Ultra draws at full screen sharpness with the finest shadows, for strong computers. High suits most laptops, Medium most phones. If the game slows down, it lowers the sharpness by itself.</p>
+  <div class="set"><span>Weather look<small style="display:block;opacity:.8">After rain: cloudy sky, sun breaking through, wet shiny streets</small></span><button id="sLook" class="ghost">After rain</button></div>
+  <div class="set"><span>Multiphysics<small style="display:block;opacity:.8">Wind, rain, splashes, breaking crates and heavier crashes</small></span><button id="sMulti" class="ghost">On</button></div>
+  <div class="set"><span>Erase best score, coins and missions</span><button id="sReset" class="ghost">Reset progress</button></div>
+  <p style="opacity:.8;font-size:14px">Progress is saved in this browser only. <a href="privacy.html" target="_blank" style="color:var(--yel)">Privacy policy</a></p>
+</section>
+
+<div id="hud">
+  <div class="hl">
+    <div class="chip"><span id="hScore">0</span><span id="hMult">x1</span></div>
+    <div class="chip"><small id="hDist">0 m</small></div>
+    <div id="powers"></div>
+  </div>
+  <div class="hr">
+    <button id="btnPause" aria-label="Pause">II</button>
+    <div class="chip"><span class="coin"></span><span id="hCoins">0</span></div>
+  </div>
+</div>
+<button id="btnTurbo" aria-label="Turbo"><i id="turboFill"></i><span>⚡</span><small>TURBO</small></button>
+<div id="toast" class="toast"><b id="toastA"></b><span id="toastB"></span></div>
+<div id="arrL" class="arrow">&larr;</div>
+<div id="arrR" class="arrow">&rarr;</div>
+<div id="mustTurn">Turn left or right!</div>
+<div id="chase">The bakra is right behind you!</div>
+<div id="tip">Swipe or use the arrow keys. Watch for green street signs: press left or right there to turn into a new street.</div>
+
+<section id="pause" class="panel art">
+  <h2>Paused</h2>
+  <ul class="missionList"></ul>
+  <div class="row" style="margin-top:14px">
+    <button id="btnResume">Resume</button>
+    <button id="btnRestart" class="ghost">Restart</button>
+  </div>
+  <div class="row"><button id="btnHome" class="ghost" style="grid-column:1/3">Main menu</button></div>
+</section>
+
+<section id="over" class="panel art over">
+  <h2 id="ovWhy">Caught!</h2>
+  <div><small style="opacity:.8">Score</small> <span id="ovNew" hidden>New best!</span></div>
+  <div class="big" id="ovScore">0</div>
+  <div class="ovgrid">
+    <div><small>Best</small><b id="ovBest">0</b></div>
+    <div><small>Coins</small><b id="ovCoins">0</b></div>
+    <div><small>Distance</small><b id="ovDist">0 m</b></div>
+  </div>
+  <button id="btnAdRevive" class="adbtn" hidden>▶ Watch an ad · keep running free</button>
+  <button id="btnRevive">Keep running</button>
+  <button id="btnAdDouble" class="adbtn" hidden>▶ Watch an ad · double your coins</button>
+  <button id="btnAgain">Run again</button>
+  <div class="row"><button id="btnOverHome" class="ghost" style="grid-column:1/3">Main menu</button></div>
+  <h3>Missions</h3>
+  <ul class="missionList"></ul>
+</section>
+
+<script src="lib/three.min.js"></script>
+<script src="lib/Sky.js"></script>
+<script src="lib/CopyShader.js"></script>
+<script src="lib/LuminosityHighPassShader.js"></script>
+<script src="lib/EffectComposer.js"></script>
+<script src="lib/RenderPass.js"></script>
+<script src="lib/ShaderPass.js"></script>
+<script src="lib/UnrealBloomPass.js"></script>
+<script src="lib/Reflector.js"></script>
+<script src="lib/LightProbeGenerator.js"></script>
+<script src="config.js"></script>
+<script src="live.js"></script>
+<script src="ads.js"></script>
+<script src="core.js"></script>
+<script src="models.js"></script>
+<script src="world.js"></script>
+<script src="worlds.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "rules": {
+    "config": {
+      ".read": true,
+      ".write": "auth != null && auth.uid === 'PASTE_YOUR_ADMIN_ID_HERE'"
+    },
+    "presence": {
+      ".read": "auth != null && auth.uid === 'PASTE_YOUR_ADMIN_ID_HERE'",
+      "$id": {
+        ".write": true,
+        ".validate": "!newData.exists() || newData.hasChildren(['t'])"
+      }
+    },
+    "stats": {
+      ".read": "auth != null && auth.uid === 'PASTE_YOUR_ADMIN_ID_HERE'",
+      "$day": {
+        "$key": {
+          ".write": true,
+          ".validate": "newData.isNumber() && (!data.exists() || newData.val() >= data.val()) && newData.val() <= 1000000000"
+        }
+      }
+    }
+  }
+}
