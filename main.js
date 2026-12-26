@@ -582,6 +582,7 @@
     if (Math.abs(dx) > Math.abs(dy)) steer(dx > 0 ? 1 : -1); else if (dy < 0) jump(); else slide();
   }, { passive: false });
   addEventListener('touchend', () => { tStart = null; });
+  addEventListener('touchcancel', () => { tStart = null; });
   // mouse drag works like a swipe on a laptop trackpad
   let mStart = null;
   addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || e.target.closest('button, .panel, .menu')) return; mStart = { x: e.clientX, y: e.clientY, used: false }; });
